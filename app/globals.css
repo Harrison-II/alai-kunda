@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Custom Fonts */
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Manrope", sans-serif;
+
+  /* The Couture Palette */
+  --color-background: #faf9f6;
+  --color-on-surface: #303330;
+  --color-primary: #635e5a;
+  --color-on-primary: #fff7f4;
+  --color-primary-dim: #57524f;
+  --color-secondary-container: #eae1d9;
+  --color-outline-variant: #b0b3ae;
+  --color-surface-container-low: #f4f4f0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom base styles and utilities */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3 {
+    font-family: var(--font-headline);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility editorial-grayscale {
+  filter: grayscale(100%);
+  transition: all 700 blue-out;
+  &:hover {
+    filter: grayscale(0%);
+  }
 }
